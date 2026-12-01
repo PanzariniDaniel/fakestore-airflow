@@ -46,6 +46,8 @@ Imagens com versão fixada (nenhum `latest`): `apache/airflow:3.4.0`, `postgres:
 - **XCom pequeno:** cada extração grava direto no Postgres (`bronze.<entidade>_raw`: JSONB + `carga_ts` + `run_id`) e retorna só `{"entidade": "users", "registros": 10}`. Maior XCom medido no banco de metadados: **63 bytes**.
 - **`resumo_carga`** recebe os três retornos e grava `silver.resumo_carga`. Há, portanto, duas camadas da arquitetura medalhão (bronze = dado bruto em JSONB; silver = resumo tratado por run); a camada gold ficou fora do escopo. DDL idempotente (`CREATE ... IF NOT EXISTS`) e reexecução do mesmo `run_id` sem duplicar dados.
 
+<div class="pb"></div>
+
 ## 3. Etapa 1 – Estrutura do projeto
 
 ![Árvore do projeto](prints/01-arvore-do-projeto.png)
