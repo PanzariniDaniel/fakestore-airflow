@@ -1,0 +1,70 @@
+===== 2026-11-30 00:07:39-0300 | 08-descida-com-tasks-em-execucao | ./scripts/08-descida-com-tasks-em-execucao.sh =====
+
+----- [00:07:39] baseline -----
+fakestore-airflow-airflow-worker-2
+
+----- [00:07:39] disparando 6 runs curtas (20 s) + 1 run longa (200 s) -----
+disparada: misto_000739_2
+disparada: misto_000739_1
+disparada: misto_000739_5
+disparada: misto_000739_3
+disparada: misto_000739_4
+disparada: misto_000739_6
+disparada: longa_000739_1
+
+----- [00:07:39] monitorando: [hora] workers | tasks running | tasks queued -----
+[00:07:39] t+0s workers=1 running/queued=0 0
+[00:07:50] t+11s workers=5 running/queued=2 19
+[00:08:01] t+22s workers=5 running/queued=10 11
+[00:08:11] t+32s workers=5 running/queued=10 10
+[00:08:21] t+42s workers=5 running/queued=10 5
+[00:08:32] t+53s workers=5 running/queued=10 4
+[00:08:42] t+63s workers=5 running/queued=7 0
+[00:08:52] t+73s workers=5 running/queued=6 0
+[00:09:03] t+84s workers=5 running/queued=3 0
+[00:09:13] t+94s workers=5 running/queued=3 0
+[00:09:23] t+104s workers=5 running/queued=3 0
+[00:09:34] t+115s workers=5 running/queued=3 0
+[00:09:44] t+125s workers=5 running/queued=3 0
+[00:09:55] t+136s workers=3 running/queued=3 0
+[00:10:05] t+146s workers=3 running/queued=3 0
+[00:10:15] t+156s workers=3 running/queued=3 0
+[00:10:25] t+166s workers=3 running/queued=3 0
+[00:10:36] t+177s workers=3 running/queued=3 0
+[00:10:46] t+187s workers=3 running/queued=3 0
+[00:10:56] t+197s workers=3 running/queued=3 0
+[00:11:07] t+208s workers=3 running/queued=2 0
+[00:11:17] t+218s workers=2 running/queued=0 0
+[00:11:27] t+228s workers=2 running/queued=0 0
+[00:11:37] t+238s workers=2 running/queued=0 0
+[00:11:48] t+249s workers=2 running/queued=0 0
+[00:11:58] t+259s workers=2 running/queued=0 0
+[00:12:08] t+269s workers=2 running/queued=0 0
+[00:12:19] t+280s workers=1 running/queued=0 0
+
+----- [00:12:19] decisoes do autoscaler no periodo (sem 'manter'/'cooldown') -----
+2026-11-30 00:07:44-0300 demanda=21, workers_atuais=1, alvo=5, acao=ESCALAR_ACIMA 1->5
+2026-11-30 00:09:46-0300 demanda=3, workers_atuais=5, alvo=2, acao=ESCALAR_ABAIXO 5->3 (removendo ociosos ['452e7f002ee6', '15df05b5c11a'])
+2026-11-30 00:09:50-0300 worker 15df05b5c11a encerrado (warm shutdown em 3s) e removido
+2026-11-30 00:09:50-0300 worker 452e7f002ee6 encerrado (warm shutdown em 3s) e removido
+2026-11-30 00:10:49-0300 demanda=3, workers_atuais=3, alvo=2, acao=aguardando_workers_ociosos
+2026-11-30 00:10:56-0300 demanda=3, workers_atuais=3, alvo=2, acao=aguardando_workers_ociosos
+2026-11-30 00:11:05-0300 demanda=3, workers_atuais=3, alvo=2, acao=ESCALAR_ABAIXO 3->2 (removendo ociosos ['0ba8d57ced11'])
+2026-11-30 00:11:07-0300 worker 0ba8d57ced11 encerrado (warm shutdown em 3s) e removido
+2026-11-30 00:12:08-0300 demanda=0, workers_atuais=2, alvo=1, acao=ESCALAR_ABAIXO 2->1 (removendo ociosos ['b37dd0840482'])
+2026-11-30 00:12:11-0300 worker b37dd0840482 encerrado (warm shutdown em 3s) e removido
+
+----- [00:12:19] estado final das tasks das runs misto_* e longa_* -----
+  state  | count | max_try 
+---------+-------+---------
+ success |    28 |       1
+(1 row)
+
+     run_id     |     task_id      |  state  | try_number |   ini    |   fim    
+----------------+------------------+---------+------------+----------+----------
+ longa_000739_1 | extract_carts    | success |          1 | 00:07:53 | 00:11:15
+ longa_000739_1 | extract_products | success |          1 | 00:07:53 | 00:11:14
+ longa_000739_1 | extract_users    | success |          1 | 00:07:40 | 00:11:01
+ longa_000739_1 | resumo_carga     | success |          1 | 00:11:15 | 00:11:15
+(4 rows)
+

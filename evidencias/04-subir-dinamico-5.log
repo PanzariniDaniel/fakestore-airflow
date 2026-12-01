@@ -1,0 +1,69 @@
+===== 2026-11-29 23:10:08-0300 | 04-subir-dinamico-5 | ./scripts/03-subir-dinamico-5.sh =====
+
+----- [23:10:08] airflow-worker (sem container_name) com --scale 5 -----
+ Container fakestore-airflow-postgres-1 Running 
+ Container fakestore-airflow-redis-1 Running 
+ Container fakestore-airflow-airflow-apiserver-1 Running 
+ Container fakestore-airflow-postgres-dados-1 Running 
+ Container fakestore-airflow-airflow-worker-5 Creating 
+ Container fakestore-airflow-airflow-worker-3 Creating 
+ Container fakestore-airflow-airflow-worker-1 Creating 
+ Container fakestore-airflow-airflow-worker-2 Creating 
+ Container fakestore-airflow-airflow-worker-4 Creating 
+ Container fakestore-airflow-airflow-worker-3 Created 
+ Container fakestore-airflow-airflow-worker-2 Created 
+ Container fakestore-airflow-airflow-worker-5 Created 
+ Container fakestore-airflow-airflow-worker-1 Created 
+ Container fakestore-airflow-airflow-worker-4 Created 
+ Container fakestore-airflow-postgres-dados-1 Waiting 
+ Container fakestore-airflow-redis-1 Waiting 
+ Container fakestore-airflow-postgres-1 Waiting 
+ Container fakestore-airflow-postgres-1 Healthy 
+ Container fakestore-airflow-redis-1 Healthy 
+ Container fakestore-airflow-postgres-dados-1 Healthy 
+ Container fakestore-airflow-airflow-init-1 Starting 
+ Container fakestore-airflow-airflow-init-1 Started 
+ Container fakestore-airflow-postgres-dados-1 Waiting 
+ Container fakestore-airflow-airflow-init-1 Waiting 
+ Container fakestore-airflow-redis-1 Waiting 
+ Container fakestore-airflow-postgres-1 Waiting 
+ Container fakestore-airflow-redis-1 Healthy 
+ Container fakestore-airflow-postgres-1 Healthy 
+ Container fakestore-airflow-postgres-dados-1 Healthy 
+ Container fakestore-airflow-airflow-init-1 Exited 
+ Container fakestore-airflow-redis-1 Waiting 
+ Container fakestore-airflow-postgres-1 Waiting 
+ Container fakestore-airflow-postgres-dados-1 Waiting 
+ Container fakestore-airflow-airflow-apiserver-1 Waiting 
+ Container fakestore-airflow-airflow-init-1 Waiting 
+ Container fakestore-airflow-postgres-dados-1 Healthy 
+ Container fakestore-airflow-postgres-1 Healthy 
+ Container fakestore-airflow-airflow-init-1 Exited 
+ Container fakestore-airflow-redis-1 Healthy 
+ Container fakestore-airflow-airflow-apiserver-1 Healthy 
+ Container fakestore-airflow-airflow-worker-4 Starting 
+ Container fakestore-airflow-airflow-worker-4 Started 
+ Container fakestore-airflow-airflow-worker-5 Starting 
+ Container fakestore-airflow-airflow-worker-5 Started 
+ Container fakestore-airflow-airflow-worker-1 Starting 
+ Container fakestore-airflow-airflow-worker-1 Started 
+ Container fakestore-airflow-airflow-worker-3 Starting 
+ Container fakestore-airflow-airflow-worker-3 Started 
+ Container fakestore-airflow-airflow-worker-2 Starting 
+ Container fakestore-airflow-airflow-worker-2 Started 
+
+----- [23:10:32] docker compose ps -----
+NAME                                 IMAGE                  COMMAND                  SERVICE          CREATED          STATUS                    PORTS
+fakestore-airflow-airflow-worker-1   apache/airflow:3.4.0   "/usr/bin/dumb-init …"   airflow-worker   25 seconds ago   Up 15 seconds (healthy)   8080/tcp
+fakestore-airflow-airflow-worker-2   apache/airflow:3.4.0   "/usr/bin/dumb-init …"   airflow-worker   25 seconds ago   Up 15 seconds (healthy)   8080/tcp
+fakestore-airflow-airflow-worker-3   apache/airflow:3.4.0   "/usr/bin/dumb-init …"   airflow-worker   25 seconds ago   Up 15 seconds (healthy)   8080/tcp
+fakestore-airflow-airflow-worker-4   apache/airflow:3.4.0   "/usr/bin/dumb-init …"   airflow-worker   25 seconds ago   Up 15 seconds (healthy)   8080/tcp
+fakestore-airflow-airflow-worker-5   apache/airflow:3.4.0   "/usr/bin/dumb-init …"   airflow-worker   25 seconds ago   Up 15 seconds (healthy)   8080/tcp
+
+----- [23:10:33] reiniciando o Flower (limpa workers offline antigos do painel) -----
+ Container fakestore-airflow-flower-1 Restarting 
+ Container fakestore-airflow-flower-1 Started 
+flower healthy
+
+----- [23:10:49] workers no Flower -----
+5 workers: ['celery@0ba8d57ced11', 'celery@b2265771ef84', 'celery@ea51ed798cc5', 'celery@eebabac97a7a', 'celery@f799bfd4d31a']

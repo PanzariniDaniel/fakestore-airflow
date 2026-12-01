@@ -1,0 +1,43 @@
+===== 2026-11-29 23:04:00-0300 | 03-destruir-workers | ./scripts/02-destruir-workers.sh =====
+
+----- [23:04:00] antes -----
+NAMES                                       STATUS
+fakestore-airflow-flower-1                  Up 19 minutes (healthy)
+airflow-worker-2                            Up 19 minutes (healthy)
+airflow-worker-1                            Up 19 minutes (healthy)
+airflow-worker-3                            Up 19 minutes (healthy)
+fakestore-airflow-airflow-apiserver-1       Up 19 minutes (healthy)
+fakestore-airflow-airflow-scheduler-1       Up 19 minutes (healthy)
+fakestore-airflow-airflow-triggerer-1       Up 19 minutes (healthy)
+fakestore-airflow-airflow-dag-processor-1   Up 19 minutes (healthy)
+fakestore-airflow-postgres-dados-1          Up 20 minutes (healthy)
+fakestore-airflow-postgres-1                Up 20 minutes (healthy)
+fakestore-airflow-redis-1                   Up 20 minutes (healthy)
+
+----- [23:04:00] stop + rm dos workers fixos -----
+ Container airflow-worker-2 Stopping 
+ Container airflow-worker-3 Stopping 
+ Container airflow-worker-1 Stopping 
+ Container airflow-worker-3 Stopped 
+ Container airflow-worker-1 Stopped 
+ Container airflow-worker-2 Stopped 
+Going to remove airflow-worker-2, airflow-worker-1, airflow-worker-3
+ Container airflow-worker-3 Removing 
+ Container airflow-worker-1 Removing 
+ Container airflow-worker-2 Removing 
+ Container airflow-worker-1 Removed 
+ Container airflow-worker-3 Removed 
+ Container airflow-worker-2 Removed 
+
+----- [23:04:04] depois (docker ps -a | grep worker deve ser vazio) -----
+NAMES                                       STATUS
+fakestore-airflow-flower-1                  Up 19 minutes (healthy)
+fakestore-airflow-airflow-apiserver-1       Up 19 minutes (healthy)
+fakestore-airflow-airflow-scheduler-1       Up 19 minutes (healthy)
+fakestore-airflow-airflow-triggerer-1       Up 19 minutes (healthy)
+fakestore-airflow-airflow-dag-processor-1   Up 19 minutes (healthy)
+fakestore-airflow-postgres-dados-1          Up 20 minutes (healthy)
+fakestore-airflow-postgres-1                Up 20 minutes (healthy)
+fakestore-airflow-redis-1                   Up 20 minutes (healthy)
+--- docker ps -a | grep worker:
+(nenhum container de worker existe)

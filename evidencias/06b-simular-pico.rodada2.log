@@ -1,0 +1,33 @@
+===== 2026-11-29 23:30:54-0300 | 06b-simular-pico | ./scripts/06-simular-pico.sh =====
+
+----- [23:30:54] baseline: workers antes do pico -----
+fakestore-airflow-airflow-worker-2 Up 20 minutes (healthy)
+
+----- [23:30:54] disparando 8 runs simultaneas (sleep=30s) -----
+disparada: pico_233054_1
+disparada: pico_233054_5
+disparada: pico_233054_2
+disparada: pico_233054_6
+disparada: pico_233054_4
+disparada: pico_233054_3
+disparada: pico_233054_8
+disparada: pico_233054_7
+===== 2026-11-29 23:40:45-0300 | 06b-simular-pico | bash =====
+
+----- [23:40:45] (complemento) o script travou no wait; resultado coletado manualmente apos o fim da descida -----
+workers atuais: 1
+  state  | count 
+---------+-------
+ success |    32
+(1 row)
+
+  state  | count 
+---------+-------
+ success |     8
+(1 row)
+
+ try_number | count 
+------------+-------
+          1 |    32
+(1 row)
+

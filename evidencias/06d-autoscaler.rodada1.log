@@ -1,0 +1,46 @@
+2026-11-29 23:22:15-0300 autoscaler iniciado: min=1 max=5 concurrency=2 poll=5s cooldown=60s grace=120s
+2026-11-29 23:22:15-0300 demanda=0, workers_atuais=2, alvo=1, acao=cooldown 0/60s
+2026-11-29 23:22:20-0300 demanda=0, workers_atuais=2, alvo=1, acao=cooldown 5/60s
+2026-11-29 23:22:25-0300 demanda=0, workers_atuais=2, alvo=1, acao=cooldown 10/60s
+2026-11-29 23:22:30-0300 demanda=0, workers_atuais=2, alvo=1, acao=cooldown 15/60s
+2026-11-29 23:22:35-0300 demanda=0, workers_atuais=2, alvo=1, acao=cooldown 20/60s
+2026-11-29 23:22:40-0300 demanda=0, workers_atuais=2, alvo=1, acao=cooldown 25/60s
+2026-11-29 23:22:45-0300 demanda=0, workers_atuais=2, alvo=1, acao=cooldown 30/60s
+2026-11-29 23:22:50-0300 demanda=0, workers_atuais=2, alvo=1, acao=cooldown 35/60s
+2026-11-29 23:22:55-0300 demanda=0, workers_atuais=2, alvo=1, acao=cooldown 40/60s
+2026-11-29 23:23:00-0300 demanda=0, workers_atuais=2, alvo=1, acao=cooldown 45/60s
+2026-11-29 23:23:05-0300 demanda=0, workers_atuais=2, alvo=1, acao=cooldown 50/60s
+2026-11-29 23:23:10-0300 demanda=0, workers_atuais=2, alvo=1, acao=cooldown 55/60s
+2026-11-29 23:23:18-0300 demanda=0, workers_atuais=2, alvo=1, acao=ESCALAR_ABAIXO 2->1 (removendo ociosos ['b2265771ef84'])
+2026-11-29 23:23:21-0300 worker b2265771ef84 encerrado (warm shutdown em 3s) e removido
+2026-11-29 23:23:23-0300 demanda=0, workers_atuais=1, alvo=1, acao=manter
+2026-11-29 23:23:28-0300 demanda=0, workers_atuais=1, alvo=1, acao=manter
+2026-11-29 23:23:33-0300 demanda=0, workers_atuais=1, alvo=1, acao=manter
+2026-11-29 23:23:38-0300 demanda=0, workers_atuais=1, alvo=1, acao=manter
+2026-11-29 23:23:43-0300 demanda=0, workers_atuais=1, alvo=1, acao=manter
+2026-11-29 23:23:48-0300 demanda=0, workers_atuais=1, alvo=1, acao=manter
+2026-11-29 23:23:53-0300 demanda=18, workers_atuais=1, alvo=5, acao=ESCALAR_ACIMA 1->5
+2026-11-29 23:23:59-0300 demanda=18, workers_atuais=5, alvo=5, acao=manter
+2026-11-29 23:24:04-0300 demanda=18, workers_atuais=5, alvo=5, acao=manter
+2026-11-29 23:24:09-0300 demanda=18, workers_atuais=5, alvo=5, acao=manter
+2026-11-29 23:24:14-0300 demanda=16, workers_atuais=5, alvo=5, acao=manter
+2026-11-29 23:24:19-0300 demanda=16, workers_atuais=5, alvo=5, acao=manter
+2026-11-29 23:24:24-0300 demanda=13, workers_atuais=5, alvo=5, acao=manter
+2026-11-29 23:24:29-0300 demanda=8, workers_atuais=5, alvo=4, acao=cooldown 0/60s
+2026-11-29 23:24:35-0300 demanda=6, workers_atuais=5, alvo=3, acao=cooldown 5/60s
+2026-11-29 23:24:40-0300 demanda=6, workers_atuais=5, alvo=3, acao=cooldown 10/60s
+2026-11-29 23:24:45-0300 demanda=4, workers_atuais=5, alvo=2, acao=cooldown 15/60s
+2026-11-29 23:24:50-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 20/60s
+2026-11-29 23:24:55-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 25/60s
+2026-11-29 23:25:00-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 30/60s
+2026-11-29 23:25:05-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 35/60s
+2026-11-29 23:25:10-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 40/60s
+2026-11-29 23:25:15-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 45/60s
+2026-11-29 23:25:20-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 50/60s
+2026-11-29 23:25:25-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 55/60s
+2026-11-29 23:25:38-0300 demanda=0, workers_atuais=5, alvo=1, acao=ESCALAR_ABAIXO 5->1 (removendo ociosos ['d424226afbc5', 'd236934521d4', '793f63e0e097', '23a2ef15f9c7'])
+2026-11-29 23:25:42-0300 worker 23a2ef15f9c7 encerrado (warm shutdown em 4s) e removido
+2026-11-29 23:25:42-0300 worker d424226afbc5 encerrado (warm shutdown em 4s) e removido
+2026-11-29 23:25:42-0300 worker d236934521d4 encerrado (warm shutdown em 4s) e removido
+2026-11-29 23:25:42-0300 worker 793f63e0e097 encerrado (warm shutdown em 4s) e removido
+2026-11-29 23:25:43-0300 demanda=0, workers_atuais=1, alvo=1, acao=manter

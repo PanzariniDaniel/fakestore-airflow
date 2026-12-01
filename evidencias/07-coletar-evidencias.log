@@ -1,0 +1,552 @@
+===== 2026-11-29 23:25:47-0300 | 07-coletar-evidencias | ./scripts/07-coletar-evidencias.sh =====
+
+----- [23:25:47] docker compose ps -----
+NAME                                        IMAGE                      COMMAND                  SERVICE                 CREATED          STATUS                    PORTS
+fakestore-airflow-airflow-apiserver-1       apache/airflow:3.4.0       "/usr/bin/dumb-init …"   airflow-apiserver       41 minutes ago   Up 41 minutes (healthy)   0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+fakestore-airflow-airflow-dag-processor-1   apache/airflow:3.4.0       "/usr/bin/dumb-init …"   airflow-dag-processor   41 minutes ago   Up 41 minutes (healthy)   8080/tcp
+fakestore-airflow-airflow-scheduler-1       apache/airflow:3.4.0       "/usr/bin/dumb-init …"   airflow-scheduler       41 minutes ago   Up 41 minutes (healthy)   8080/tcp
+fakestore-airflow-airflow-triggerer-1       apache/airflow:3.4.0       "/usr/bin/dumb-init …"   airflow-triggerer       41 minutes ago   Up 41 minutes (healthy)   8080/tcp
+fakestore-airflow-airflow-worker-2          apache/airflow:3.4.0       "/usr/bin/dumb-init …"   airflow-worker          15 minutes ago   Up 15 minutes (healthy)   8080/tcp
+fakestore-airflow-autoscaler-1              fakestore-autoscaler:1.0   "docker-entrypoint.s…"   autoscaler              3 minutes ago    Up 3 minutes              
+fakestore-airflow-flower-1                  apache/airflow:3.4.0       "/usr/bin/dumb-init …"   flower                  41 minutes ago   Up 10 minutes (healthy)   0.0.0.0:5555->5555/tcp, [::]:5555->5555/tcp
+fakestore-airflow-postgres-1                postgres:16.9              "docker-entrypoint.s…"   postgres                42 minutes ago   Up 42 minutes (healthy)   5432/tcp
+fakestore-airflow-postgres-dados-1          postgres:16.9              "docker-entrypoint.s…"   postgres-dados          42 minutes ago   Up 42 minutes (healthy)   0.0.0.0:5433->5432/tcp, [::]:5433->5432/tcp
+fakestore-airflow-redis-1                   redis:7.2.11-bookworm      "docker-entrypoint.s…"   redis                   42 minutes ago   Up 42 minutes (healthy)   6379/tcp
+
+----- [23:25:47] log completo do autoscaler -> evidencias/06d-autoscaler.log -----
+2026-11-29 23:22:15-0300 autoscaler iniciado: min=1 max=5 concurrency=2 poll=5s cooldown=60s grace=120s
+2026-11-29 23:22:15-0300 demanda=0, workers_atuais=2, alvo=1, acao=cooldown 0/60s
+2026-11-29 23:22:20-0300 demanda=0, workers_atuais=2, alvo=1, acao=cooldown 5/60s
+2026-11-29 23:22:25-0300 demanda=0, workers_atuais=2, alvo=1, acao=cooldown 10/60s
+2026-11-29 23:22:30-0300 demanda=0, workers_atuais=2, alvo=1, acao=cooldown 15/60s
+2026-11-29 23:22:35-0300 demanda=0, workers_atuais=2, alvo=1, acao=cooldown 20/60s
+2026-11-29 23:22:40-0300 demanda=0, workers_atuais=2, alvo=1, acao=cooldown 25/60s
+2026-11-29 23:22:45-0300 demanda=0, workers_atuais=2, alvo=1, acao=cooldown 30/60s
+2026-11-29 23:22:50-0300 demanda=0, workers_atuais=2, alvo=1, acao=cooldown 35/60s
+2026-11-29 23:22:55-0300 demanda=0, workers_atuais=2, alvo=1, acao=cooldown 40/60s
+2026-11-29 23:23:00-0300 demanda=0, workers_atuais=2, alvo=1, acao=cooldown 45/60s
+2026-11-29 23:23:05-0300 demanda=0, workers_atuais=2, alvo=1, acao=cooldown 50/60s
+2026-11-29 23:23:10-0300 demanda=0, workers_atuais=2, alvo=1, acao=cooldown 55/60s
+2026-11-29 23:23:18-0300 demanda=0, workers_atuais=2, alvo=1, acao=ESCALAR_ABAIXO 2->1 (removendo ociosos ['b2265771ef84'])
+2026-11-29 23:23:21-0300 worker b2265771ef84 encerrado (warm shutdown em 3s) e removido
+2026-11-29 23:23:53-0300 demanda=18, workers_atuais=1, alvo=5, acao=ESCALAR_ACIMA 1->5
+2026-11-29 23:24:29-0300 demanda=8, workers_atuais=5, alvo=4, acao=cooldown 0/60s
+2026-11-29 23:24:35-0300 demanda=6, workers_atuais=5, alvo=3, acao=cooldown 5/60s
+2026-11-29 23:24:40-0300 demanda=6, workers_atuais=5, alvo=3, acao=cooldown 10/60s
+2026-11-29 23:24:45-0300 demanda=4, workers_atuais=5, alvo=2, acao=cooldown 15/60s
+2026-11-29 23:24:50-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 20/60s
+2026-11-29 23:24:55-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 25/60s
+2026-11-29 23:25:00-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 30/60s
+2026-11-29 23:25:05-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 35/60s
+2026-11-29 23:25:10-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 40/60s
+2026-11-29 23:25:15-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 45/60s
+2026-11-29 23:25:20-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 50/60s
+2026-11-29 23:25:25-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 55/60s
+2026-11-29 23:25:38-0300 demanda=0, workers_atuais=5, alvo=1, acao=ESCALAR_ABAIXO 5->1 (removendo ociosos ['d424226afbc5', 'd236934521d4', '793f63e0e097', '23a2ef15f9c7'])
+2026-11-29 23:25:42-0300 worker 23a2ef15f9c7 encerrado (warm shutdown em 4s) e removido
+2026-11-29 23:25:42-0300 worker d424226afbc5 encerrado (warm shutdown em 4s) e removido
+2026-11-29 23:25:42-0300 worker d236934521d4 encerrado (warm shutdown em 4s) e removido
+2026-11-29 23:25:42-0300 worker 793f63e0e097 encerrado (warm shutdown em 4s) e removido
+
+----- [23:25:47] limites 1-5 (max workers_atuais/alvo no log) -----
+1 5 (min max)
+1 5 (min max alvo)
+
+----- [23:25:47] tamanho real dos XComs (bytes) no banco de metadados -----
+     task_id      |     key      | bytes |                   value                   
+------------------+--------------+-------+-------------------------------------------
+ resumo_carga     | return_value |    40 | {"total": 37, "run_id": "pico_232349_3"}
+ resumo_carga     | total        |     2 | 37
+ resumo_carga     | run_id       |    15 | "pico_232349_3"
+ resumo_carga     | return_value |    40 | {"total": 37, "run_id": "pico_232349_2"}
+ resumo_carga     | total        |     2 | 37
+ resumo_carga     | run_id       |    15 | "pico_232349_2"
+ extract_products | return_value |    41 | {"entidade": "products", "registros": 20}
+ extract_products | registros    |     2 | 20
+(8 rows)
+
+ maior_xcom_bytes 
+------------------
+               63
+(1 row)
+
+
+----- [23:25:47] estado de TODAS as task instances da DAG -----
+  state  | count 
+---------+-------
+ success |    44
+(1 row)
+
+
+----- [23:25:47] estado de TODAS as dag runs -----
+  state  | count 
+---------+-------
+ success |    11
+(1 row)
+
+
+----- [23:25:47] paralelismo das 3 extracoes (uma run do pico) -----
+    run_id     |     task_id      |  state  |   hostname   |  inicio  |   fim    
+---------------+------------------+---------+--------------+----------+----------
+ pico_232349_1 | extract_users    | success | 0ba8d57ced11 | 23:23:51 | 23:24:11
+ pico_232349_1 | extract_carts    | success | d236934521d4 | 23:24:02 | 23:24:23
+ pico_232349_1 | extract_products | success | 793f63e0e097 | 23:24:02 | 23:24:26
+ pico_232349_1 | resumo_carga     | success | 793f63e0e097 | 23:24:26 | 23:24:26
+(4 rows)
+
+
+----- [23:25:47] dados no Postgres de dados -----
+       tabela        | count 
+---------------------+-------
+ bronze.users_raw    |   110
+ bronze.products_raw |   220
+ bronze.carts_raw    |    77
+ silver.resumo_carga |    11
+(4 rows)
+
+                run_id                |           carga_ts            | users | products | carts 
+--------------------------------------+-------------------------------+-------+----------+-------
+ pico_232349_3                        | 2026-11-30 02:24:47.042755+00 |    10 |       20 |     7
+ pico_232349_2                        | 2026-11-30 02:24:46.893073+00 |    10 |       20 |     7
+ pico_232349_5                        | 2026-11-30 02:24:45.224294+00 |    10 |       20 |     7
+ pico_232349_4                        | 2026-11-30 02:24:32.859791+00 |    10 |       20 |     7
+ pico_232349_1                        | 2026-11-30 02:24:26.962915+00 |    10 |       20 |     7
+ pico_232349_6                        | 2026-11-30 02:24:26.837947+00 |    10 |       20 |     7
+ teste_232126_1                       | 2026-11-30 02:21:53.812725+00 |    10 |       20 |     7
+ reducao_231432_2                     | 2026-11-30 02:15:18.068056+00 |    10 |       20 |     7
+ reducao_231432_1                     | 2026-11-30 02:15:17.869841+00 |    10 |       20 |     7
+ scheduled__2026-11-29T09:00:00+00:00 | 2026-11-30 01:45:24.737292+00 |    10 |       20 |     7
+(10 rows)
+
+===== 2026-11-29 23:40:45-0300 | 07-coletar-evidencias | ./scripts/07-coletar-evidencias.sh =====
+
+----- [23:40:45] docker compose ps -----
+NAME                                        IMAGE                      COMMAND                  SERVICE                 CREATED          STATUS                    PORTS
+fakestore-airflow-airflow-apiserver-1       apache/airflow:3.4.0       "/usr/bin/dumb-init …"   airflow-apiserver       56 minutes ago   Up 56 minutes (healthy)   0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+fakestore-airflow-airflow-dag-processor-1   apache/airflow:3.4.0       "/usr/bin/dumb-init …"   airflow-dag-processor   56 minutes ago   Up 56 minutes (healthy)   8080/tcp
+fakestore-airflow-airflow-scheduler-1       apache/airflow:3.4.0       "/usr/bin/dumb-init …"   airflow-scheduler       56 minutes ago   Up 56 minutes (healthy)   8080/tcp
+fakestore-airflow-airflow-triggerer-1       apache/airflow:3.4.0       "/usr/bin/dumb-init …"   airflow-triggerer       56 minutes ago   Up 56 minutes (healthy)   8080/tcp
+fakestore-airflow-airflow-worker-2          apache/airflow:3.4.0       "/usr/bin/dumb-init …"   airflow-worker          30 minutes ago   Up 30 minutes (healthy)   8080/tcp
+fakestore-airflow-autoscaler-1              fakestore-autoscaler:1.0   "docker-entrypoint.s…"   autoscaler              18 minutes ago   Up 18 minutes             
+fakestore-airflow-flower-1                  apache/airflow:3.4.0       "/usr/bin/dumb-init …"   flower                  56 minutes ago   Up 14 minutes (healthy)   0.0.0.0:5555->5555/tcp, [::]:5555->5555/tcp
+fakestore-airflow-postgres-1                postgres:16.9              "docker-entrypoint.s…"   postgres                57 minutes ago   Up 57 minutes (healthy)   5432/tcp
+fakestore-airflow-postgres-dados-1          postgres:16.9              "docker-entrypoint.s…"   postgres-dados          57 minutes ago   Up 57 minutes (healthy)   0.0.0.0:5433->5432/tcp, [::]:5433->5432/tcp
+fakestore-airflow-redis-1                   redis:7.2.11-bookworm      "docker-entrypoint.s…"   redis                   57 minutes ago   Up 57 minutes (healthy)   6379/tcp
+
+----- [23:40:45] log completo do autoscaler -> evidencias/06d-autoscaler.log -----
+2026-11-29 23:22:15-0300 autoscaler iniciado: min=1 max=5 concurrency=2 poll=5s cooldown=60s grace=120s
+2026-11-29 23:22:15-0300 demanda=0, workers_atuais=2, alvo=1, acao=cooldown 0/60s
+2026-11-29 23:22:20-0300 demanda=0, workers_atuais=2, alvo=1, acao=cooldown 5/60s
+2026-11-29 23:22:25-0300 demanda=0, workers_atuais=2, alvo=1, acao=cooldown 10/60s
+2026-11-29 23:22:30-0300 demanda=0, workers_atuais=2, alvo=1, acao=cooldown 15/60s
+2026-11-29 23:22:35-0300 demanda=0, workers_atuais=2, alvo=1, acao=cooldown 20/60s
+2026-11-29 23:22:40-0300 demanda=0, workers_atuais=2, alvo=1, acao=cooldown 25/60s
+2026-11-29 23:22:45-0300 demanda=0, workers_atuais=2, alvo=1, acao=cooldown 30/60s
+2026-11-29 23:22:50-0300 demanda=0, workers_atuais=2, alvo=1, acao=cooldown 35/60s
+2026-11-29 23:22:55-0300 demanda=0, workers_atuais=2, alvo=1, acao=cooldown 40/60s
+2026-11-29 23:23:00-0300 demanda=0, workers_atuais=2, alvo=1, acao=cooldown 45/60s
+2026-11-29 23:23:05-0300 demanda=0, workers_atuais=2, alvo=1, acao=cooldown 50/60s
+2026-11-29 23:23:10-0300 demanda=0, workers_atuais=2, alvo=1, acao=cooldown 55/60s
+2026-11-29 23:23:18-0300 demanda=0, workers_atuais=2, alvo=1, acao=ESCALAR_ABAIXO 2->1 (removendo ociosos ['b2265771ef84'])
+2026-11-29 23:23:21-0300 worker b2265771ef84 encerrado (warm shutdown em 3s) e removido
+2026-11-29 23:23:53-0300 demanda=18, workers_atuais=1, alvo=5, acao=ESCALAR_ACIMA 1->5
+2026-11-29 23:24:29-0300 demanda=8, workers_atuais=5, alvo=4, acao=cooldown 0/60s
+2026-11-29 23:24:35-0300 demanda=6, workers_atuais=5, alvo=3, acao=cooldown 5/60s
+2026-11-29 23:24:40-0300 demanda=6, workers_atuais=5, alvo=3, acao=cooldown 10/60s
+2026-11-29 23:24:45-0300 demanda=4, workers_atuais=5, alvo=2, acao=cooldown 15/60s
+2026-11-29 23:24:50-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 20/60s
+2026-11-29 23:24:55-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 25/60s
+2026-11-29 23:25:00-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 30/60s
+2026-11-29 23:25:05-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 35/60s
+2026-11-29 23:25:10-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 40/60s
+2026-11-29 23:25:15-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 45/60s
+2026-11-29 23:25:20-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 50/60s
+2026-11-29 23:25:25-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 55/60s
+2026-11-29 23:25:38-0300 demanda=0, workers_atuais=5, alvo=1, acao=ESCALAR_ABAIXO 5->1 (removendo ociosos ['d424226afbc5', 'd236934521d4', '793f63e0e097', '23a2ef15f9c7'])
+2026-11-29 23:25:42-0300 worker 23a2ef15f9c7 encerrado (warm shutdown em 4s) e removido
+2026-11-29 23:25:42-0300 worker d424226afbc5 encerrado (warm shutdown em 4s) e removido
+2026-11-29 23:25:42-0300 worker d236934521d4 encerrado (warm shutdown em 4s) e removido
+2026-11-29 23:25:42-0300 worker 793f63e0e097 encerrado (warm shutdown em 4s) e removido
+2026-11-29 23:30:55-0300 demanda=24, workers_atuais=1, alvo=5, acao=ESCALAR_ACIMA 1->5
+2026-11-29 23:32:11-0300 demanda=4, workers_atuais=5, alvo=2, acao=cooldown 0/60s
+2026-11-29 23:32:16-0300 demanda=4, workers_atuais=5, alvo=2, acao=cooldown 5/60s
+2026-11-29 23:32:21-0300 demanda=4, workers_atuais=5, alvo=2, acao=cooldown 10/60s
+2026-11-29 23:32:27-0300 demanda=4, workers_atuais=5, alvo=2, acao=cooldown 15/60s
+2026-11-29 23:32:32-0300 demanda=2, workers_atuais=5, alvo=1, acao=cooldown 20/60s
+2026-11-29 23:32:37-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 25/60s
+2026-11-29 23:32:42-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 30/60s
+2026-11-29 23:32:47-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 35/60s
+2026-11-29 23:32:52-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 40/60s
+2026-11-29 23:32:57-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 45/60s
+2026-11-29 23:33:02-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 50/60s
+2026-11-29 23:33:07-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 56/60s
+2026-11-29 23:33:20-0300 demanda=0, workers_atuais=5, alvo=1, acao=ESCALAR_ABAIXO 5->1 (removendo ociosos ['6e2c527fb6e9', 'cdbfdf9b0dd2', '39f3e743022d', '29acf33a846c'])
+2026-11-29 23:33:23-0300 worker 39f3e743022d encerrado (warm shutdown em 3s) e removido
+2026-11-29 23:33:23-0300 worker 29acf33a846c encerrado (warm shutdown em 3s) e removido
+2026-11-29 23:33:23-0300 worker 6e2c527fb6e9 encerrado (warm shutdown em 3s) e removido
+2026-11-29 23:33:23-0300 worker cdbfdf9b0dd2 encerrado (warm shutdown em 3s) e removido
+
+----- [23:40:45] limites 1-5 (max workers_atuais/alvo no log) -----
+1 5 (min max)
+1 5 (min max alvo)
+
+----- [23:40:45] tamanho real dos XComs (bytes) no banco de metadados -----
+     task_id      |     key      | bytes |                   value                   
+------------------+--------------+-------+-------------------------------------------
+ resumo_carga     | return_value |    40 | {"total": 37, "run_id": "pico_233054_8"}
+ resumo_carga     | total        |     2 | 37
+ resumo_carga     | run_id       |    15 | "pico_233054_8"
+ extract_users    | return_value |    38 | {"entidade": "users", "registros": 10}
+ extract_users    | registros    |     2 | 10
+ extract_users    | entidade     |     7 | "users"
+ extract_products | return_value |    41 | {"entidade": "products", "registros": 20}
+ extract_products | registros    |     2 | 20
+(8 rows)
+
+ maior_xcom_bytes 
+------------------
+               63
+(1 row)
+
+
+----- [23:40:45] estado de TODAS as task instances da DAG -----
+  state  | count 
+---------+-------
+ success |    76
+(1 row)
+
+
+----- [23:40:45] estado de TODAS as dag runs -----
+  state  | count 
+---------+-------
+ success |    19
+(1 row)
+
+
+----- [23:40:46] paralelismo das 3 extracoes (uma run do pico) -----
+    run_id     |     task_id      |  state  |   hostname   |  inicio  |   fim    
+---------------+------------------+---------+--------------+----------+----------
+ pico_232349_1 | extract_users    | success | 0ba8d57ced11 | 23:23:51 | 23:24:11
+ pico_232349_1 | extract_carts    | success | d236934521d4 | 23:24:02 | 23:24:23
+ pico_232349_1 | extract_products | success | 793f63e0e097 | 23:24:02 | 23:24:26
+ pico_232349_1 | resumo_carga     | success | 793f63e0e097 | 23:24:26 | 23:24:26
+(4 rows)
+
+
+----- [23:40:46] dados no Postgres de dados -----
+       tabela        | count 
+---------------------+-------
+ bronze.users_raw    |   190
+ bronze.products_raw |   380
+ bronze.carts_raw    |   133
+ silver.resumo_carga |    19
+(4 rows)
+
+    run_id     |           carga_ts            | users | products | carts 
+---------------+-------------------------------+-------+----------+-------
+ pico_233054_8 | 2026-11-30 02:32:37.612192+00 |    10 |       20 |     7
+ pico_233054_6 | 2026-11-30 02:32:28.720741+00 |    10 |       20 |     7
+ pico_233054_7 | 2026-11-30 02:32:28.567742+00 |    10 |       20 |     7
+ pico_233054_3 | 2026-11-30 02:32:07.653154+00 |    10 |       20 |     7
+ pico_233054_4 | 2026-11-30 02:32:07.528061+00 |    10 |       20 |     7
+ pico_233054_5 | 2026-11-30 02:32:07.40623+00  |    10 |       20 |     7
+ pico_233054_1 | 2026-11-30 02:32:07.283277+00 |    10 |       20 |     7
+ pico_233054_2 | 2026-11-30 02:32:07.15385+00  |    10 |       20 |     7
+ pico_232349_3 | 2026-11-30 02:24:47.042755+00 |    10 |       20 |     7
+ pico_232349_2 | 2026-11-30 02:24:46.893073+00 |    10 |       20 |     7
+(10 rows)
+
+===== 2026-11-29 23:44:39-0300 | 07-coletar-evidencias | ./scripts/07-coletar-evidencias.sh =====
+
+----- [23:44:39] docker compose ps -----
+NAME                                        IMAGE                      COMMAND                  SERVICE                 CREATED             STATUS                       PORTS
+fakestore-airflow-airflow-apiserver-1       apache/airflow:3.4.0       "/usr/bin/dumb-init …"   airflow-apiserver       About an hour ago   Up About an hour (healthy)   0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+fakestore-airflow-airflow-dag-processor-1   apache/airflow:3.4.0       "/usr/bin/dumb-init …"   airflow-dag-processor   About an hour ago   Up About an hour (healthy)   8080/tcp
+fakestore-airflow-airflow-scheduler-1       apache/airflow:3.4.0       "/usr/bin/dumb-init …"   airflow-scheduler       About an hour ago   Up About an hour (healthy)   8080/tcp
+fakestore-airflow-airflow-triggerer-1       apache/airflow:3.4.0       "/usr/bin/dumb-init …"   airflow-triggerer       About an hour ago   Up About an hour (healthy)   8080/tcp
+fakestore-airflow-airflow-worker-2          apache/airflow:3.4.0       "/usr/bin/dumb-init …"   airflow-worker          34 minutes ago      Up 34 minutes (healthy)      8080/tcp
+fakestore-airflow-autoscaler-1              fakestore-autoscaler:1.0   "docker-entrypoint.s…"   autoscaler              22 minutes ago      Up 22 minutes                
+fakestore-airflow-flower-1                  apache/airflow:3.4.0       "/usr/bin/dumb-init …"   flower                  59 minutes ago      Up 18 minutes (healthy)      0.0.0.0:5555->5555/tcp, [::]:5555->5555/tcp
+fakestore-airflow-postgres-1                postgres:16.9              "docker-entrypoint.s…"   postgres                About an hour ago   Up About an hour (healthy)   5432/tcp
+fakestore-airflow-postgres-dados-1          postgres:16.9              "docker-entrypoint.s…"   postgres-dados          About an hour ago   Up About an hour (healthy)   0.0.0.0:5433->5432/tcp, [::]:5433->5432/tcp
+fakestore-airflow-redis-1                   redis:7.2.11-bookworm      "docker-entrypoint.s…"   redis                   About an hour ago   Up About an hour (healthy)   6379/tcp
+
+----- [23:44:39] log completo do autoscaler -> evidencias/06d-autoscaler.log -----
+2026-11-29 23:22:55-0300 demanda=0, workers_atuais=2, alvo=1, acao=cooldown 40/60s
+2026-11-29 23:23:00-0300 demanda=0, workers_atuais=2, alvo=1, acao=cooldown 45/60s
+2026-11-29 23:23:05-0300 demanda=0, workers_atuais=2, alvo=1, acao=cooldown 50/60s
+2026-11-29 23:23:10-0300 demanda=0, workers_atuais=2, alvo=1, acao=cooldown 55/60s
+2026-11-29 23:23:18-0300 demanda=0, workers_atuais=2, alvo=1, acao=ESCALAR_ABAIXO 2->1 (removendo ociosos ['b2265771ef84'])
+2026-11-29 23:23:21-0300 worker b2265771ef84 encerrado (warm shutdown em 3s) e removido
+2026-11-29 23:23:53-0300 demanda=18, workers_atuais=1, alvo=5, acao=ESCALAR_ACIMA 1->5
+2026-11-29 23:24:29-0300 demanda=8, workers_atuais=5, alvo=4, acao=cooldown 0/60s
+2026-11-29 23:24:35-0300 demanda=6, workers_atuais=5, alvo=3, acao=cooldown 5/60s
+2026-11-29 23:24:40-0300 demanda=6, workers_atuais=5, alvo=3, acao=cooldown 10/60s
+2026-11-29 23:24:45-0300 demanda=4, workers_atuais=5, alvo=2, acao=cooldown 15/60s
+2026-11-29 23:24:50-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 20/60s
+2026-11-29 23:24:55-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 25/60s
+2026-11-29 23:25:00-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 30/60s
+2026-11-29 23:25:05-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 35/60s
+2026-11-29 23:25:10-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 40/60s
+2026-11-29 23:25:15-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 45/60s
+2026-11-29 23:25:20-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 50/60s
+2026-11-29 23:25:25-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 55/60s
+2026-11-29 23:25:38-0300 demanda=0, workers_atuais=5, alvo=1, acao=ESCALAR_ABAIXO 5->1 (removendo ociosos ['d424226afbc5', 'd236934521d4', '793f63e0e097', '23a2ef15f9c7'])
+2026-11-29 23:25:42-0300 worker 23a2ef15f9c7 encerrado (warm shutdown em 4s) e removido
+2026-11-29 23:25:42-0300 worker d424226afbc5 encerrado (warm shutdown em 4s) e removido
+2026-11-29 23:25:42-0300 worker d236934521d4 encerrado (warm shutdown em 4s) e removido
+2026-11-29 23:25:42-0300 worker 793f63e0e097 encerrado (warm shutdown em 4s) e removido
+2026-11-29 23:30:55-0300 demanda=24, workers_atuais=1, alvo=5, acao=ESCALAR_ACIMA 1->5
+2026-11-29 23:32:11-0300 demanda=4, workers_atuais=5, alvo=2, acao=cooldown 0/60s
+2026-11-29 23:32:16-0300 demanda=4, workers_atuais=5, alvo=2, acao=cooldown 5/60s
+2026-11-29 23:32:21-0300 demanda=4, workers_atuais=5, alvo=2, acao=cooldown 10/60s
+2026-11-29 23:32:27-0300 demanda=4, workers_atuais=5, alvo=2, acao=cooldown 15/60s
+2026-11-29 23:32:32-0300 demanda=2, workers_atuais=5, alvo=1, acao=cooldown 20/60s
+2026-11-29 23:32:37-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 25/60s
+2026-11-29 23:32:42-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 30/60s
+2026-11-29 23:32:47-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 35/60s
+2026-11-29 23:32:52-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 40/60s
+2026-11-29 23:32:57-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 45/60s
+2026-11-29 23:33:02-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 50/60s
+2026-11-29 23:33:07-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 56/60s
+2026-11-29 23:33:20-0300 demanda=0, workers_atuais=5, alvo=1, acao=ESCALAR_ABAIXO 5->1 (removendo ociosos ['6e2c527fb6e9', 'cdbfdf9b0dd2', '39f3e743022d', '29acf33a846c'])
+2026-11-29 23:33:23-0300 worker 39f3e743022d encerrado (warm shutdown em 3s) e removido
+2026-11-29 23:33:23-0300 worker 29acf33a846c encerrado (warm shutdown em 3s) e removido
+2026-11-29 23:33:23-0300 worker 6e2c527fb6e9 encerrado (warm shutdown em 3s) e removido
+2026-11-29 23:33:23-0300 worker cdbfdf9b0dd2 encerrado (warm shutdown em 3s) e removido
+2026-11-29 23:42:39-0300 demanda=18, workers_atuais=1, alvo=5, acao=ESCALAR_ACIMA 1->5
+2026-11-29 23:43:15-0300 demanda=8, workers_atuais=5, alvo=4, acao=cooldown 0/60s
+2026-11-29 23:43:20-0300 demanda=8, workers_atuais=5, alvo=4, acao=cooldown 5/60s
+2026-11-29 23:43:25-0300 demanda=6, workers_atuais=5, alvo=3, acao=cooldown 10/60s
+2026-11-29 23:43:30-0300 demanda=5, workers_atuais=5, alvo=3, acao=cooldown 15/60s
+2026-11-29 23:43:35-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 20/60s
+2026-11-29 23:43:40-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 25/60s
+2026-11-29 23:43:45-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 30/60s
+2026-11-29 23:43:50-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 35/60s
+2026-11-29 23:43:55-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 40/60s
+2026-11-29 23:44:00-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 45/60s
+2026-11-29 23:44:05-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 50/60s
+2026-11-29 23:44:10-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 56/60s
+2026-11-29 23:44:23-0300 demanda=0, workers_atuais=5, alvo=1, acao=ESCALAR_ABAIXO 5->1 (removendo ociosos ['63608417e3b1', 'c0bd9c321ade', '5aa56fffe1cf', '1705d3a24766'])
+2026-11-29 23:44:27-0300 worker 5aa56fffe1cf encerrado (warm shutdown em 4s) e removido
+2026-11-29 23:44:27-0300 worker c0bd9c321ade encerrado (warm shutdown em 4s) e removido
+2026-11-29 23:44:27-0300 worker 1705d3a24766 encerrado (warm shutdown em 4s) e removido
+2026-11-29 23:44:27-0300 worker 63608417e3b1 encerrado (warm shutdown em 4s) e removido
+
+----- [23:44:39] limites 1-5 (max workers_atuais/alvo no log) -----
+1 5 (min max)
+1 5 (min max alvo)
+
+----- [23:44:39] tamanho real dos XComs (bytes) no banco de metadados -----
+     task_id      |     key      | bytes |                   value                   
+------------------+--------------+-------+-------------------------------------------
+ resumo_carga     | return_value |    40 | {"total": 37, "run_id": "pico_234237_6"}
+ resumo_carga     | total        |     2 | 37
+ resumo_carga     | run_id       |    15 | "pico_234237_6"
+ extract_users    | return_value |    38 | {"entidade": "users", "registros": 10}
+ extract_users    | registros    |     2 | 10
+ extract_users    | entidade     |     7 | "users"
+ extract_products | return_value |    41 | {"entidade": "products", "registros": 20}
+ extract_products | registros    |     2 | 20
+(8 rows)
+
+ maior_xcom_bytes 
+------------------
+               63
+(1 row)
+
+
+----- [23:44:40] estado de TODAS as task instances da DAG -----
+  state  | count 
+---------+-------
+ success |   100
+(1 row)
+
+
+----- [23:44:40] estado de TODAS as dag runs -----
+  state  | count 
+---------+-------
+ success |    25
+(1 row)
+
+
+----- [23:44:40] paralelismo das 3 extracoes (uma run do pico) -----
+    run_id     |     task_id      |  state  |   hostname   |  inicio  |   fim    
+---------------+------------------+---------+--------------+----------+----------
+ pico_232349_1 | extract_users    | success | 0ba8d57ced11 | 23:23:51 | 23:24:11
+ pico_232349_1 | extract_carts    | success | d236934521d4 | 23:24:02 | 23:24:23
+ pico_232349_1 | extract_products | success | 793f63e0e097 | 23:24:02 | 23:24:26
+ pico_232349_1 | resumo_carga     | success | 793f63e0e097 | 23:24:26 | 23:24:26
+(4 rows)
+
+
+----- [23:44:40] dados no Postgres de dados -----
+       tabela        | count 
+---------------------+-------
+ bronze.users_raw    |   250
+ bronze.products_raw |   500
+ bronze.carts_raw    |   175
+ silver.resumo_carga |    25
+(4 rows)
+
+    run_id     |           carga_ts            | users | products | carts 
+---------------+-------------------------------+-------+----------+-------
+ pico_234237_6 | 2026-11-30 02:43:33.276574+00 |    10 |       20 |     7
+ pico_234237_1 | 2026-11-30 02:43:31.649131+00 |    10 |       20 |     7
+ pico_234237_2 | 2026-11-30 02:43:31.494958+00 |    10 |       20 |     7
+ pico_234237_4 | 2026-11-30 02:43:31.350718+00 |    10 |       20 |     7
+ pico_234237_5 | 2026-11-30 02:43:21.357405+00 |    10 |       20 |     7
+ pico_234237_3 | 2026-11-30 02:43:21.219045+00 |    10 |       20 |     7
+ pico_233054_8 | 2026-11-30 02:32:37.612192+00 |    10 |       20 |     7
+ pico_233054_6 | 2026-11-30 02:32:28.720741+00 |    10 |       20 |     7
+ pico_233054_7 | 2026-11-30 02:32:28.567742+00 |    10 |       20 |     7
+ pico_233054_3 | 2026-11-30 02:32:07.653154+00 |    10 |       20 |     7
+(10 rows)
+
+===== 2026-11-30 00:12:50-0300 | 07-coletar-evidencias | ./scripts/07-coletar-evidencias.sh =====
+
+----- [00:12:50] docker compose ps -----
+NAME                                        IMAGE                      COMMAND                  SERVICE                 CREATED             STATUS                       PORTS
+fakestore-airflow-airflow-apiserver-1       apache/airflow:3.4.0       "/usr/bin/dumb-init …"   airflow-apiserver       About an hour ago   Up About an hour (healthy)   0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+fakestore-airflow-airflow-dag-processor-1   apache/airflow:3.4.0       "/usr/bin/dumb-init …"   airflow-dag-processor   About an hour ago   Up About an hour (healthy)   8080/tcp
+fakestore-airflow-airflow-scheduler-1       apache/airflow:3.4.0       "/usr/bin/dumb-init …"   airflow-scheduler       About an hour ago   Up About an hour (healthy)   8080/tcp
+fakestore-airflow-airflow-triggerer-1       apache/airflow:3.4.0       "/usr/bin/dumb-init …"   airflow-triggerer       About an hour ago   Up About an hour (healthy)   8080/tcp
+fakestore-airflow-airflow-worker-4          apache/airflow:3.4.0       "/usr/bin/dumb-init …"   airflow-worker          5 minutes ago       Up 5 minutes (healthy)       8080/tcp
+fakestore-airflow-autoscaler-1              fakestore-autoscaler:1.0   "docker-entrypoint.s…"   autoscaler              50 minutes ago      Up 50 minutes                
+fakestore-airflow-flower-1                  apache/airflow:3.4.0       "/usr/bin/dumb-init …"   flower                  About an hour ago   Up 2 minutes (healthy)       0.0.0.0:5555->5555/tcp, [::]:5555->5555/tcp
+fakestore-airflow-postgres-1                postgres:16.9              "docker-entrypoint.s…"   postgres                About an hour ago   Up About an hour (healthy)   5432/tcp
+fakestore-airflow-postgres-dados-1          postgres:16.9              "docker-entrypoint.s…"   postgres-dados          About an hour ago   Up About an hour (healthy)   0.0.0.0:5433->5432/tcp, [::]:5433->5432/tcp
+fakestore-airflow-redis-1                   redis:7.2.11-bookworm      "docker-entrypoint.s…"   redis                   About an hour ago   Up About an hour (healthy)   6379/tcp
+
+----- [00:12:51] log completo do autoscaler -> evidencias/06d-autoscaler.log -----
+2026-11-29 23:43:20-0300 demanda=8, workers_atuais=5, alvo=4, acao=cooldown 5/60s
+2026-11-29 23:43:25-0300 demanda=6, workers_atuais=5, alvo=3, acao=cooldown 10/60s
+2026-11-29 23:43:30-0300 demanda=5, workers_atuais=5, alvo=3, acao=cooldown 15/60s
+2026-11-29 23:43:35-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 20/60s
+2026-11-29 23:43:40-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 25/60s
+2026-11-29 23:43:45-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 30/60s
+2026-11-29 23:43:50-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 35/60s
+2026-11-29 23:43:55-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 40/60s
+2026-11-29 23:44:00-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 45/60s
+2026-11-29 23:44:05-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 50/60s
+2026-11-29 23:44:10-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 56/60s
+2026-11-29 23:44:23-0300 demanda=0, workers_atuais=5, alvo=1, acao=ESCALAR_ABAIXO 5->1 (removendo ociosos ['63608417e3b1', 'c0bd9c321ade', '5aa56fffe1cf', '1705d3a24766'])
+2026-11-29 23:44:27-0300 worker 5aa56fffe1cf encerrado (warm shutdown em 4s) e removido
+2026-11-29 23:44:27-0300 worker c0bd9c321ade encerrado (warm shutdown em 4s) e removido
+2026-11-29 23:44:27-0300 worker 1705d3a24766 encerrado (warm shutdown em 4s) e removido
+2026-11-29 23:44:27-0300 worker 63608417e3b1 encerrado (warm shutdown em 4s) e removido
+2026-11-30 00:07:44-0300 demanda=21, workers_atuais=1, alvo=5, acao=ESCALAR_ACIMA 1->5
+2026-11-30 00:08:40-0300 demanda=7, workers_atuais=5, alvo=4, acao=cooldown 0/60s
+2026-11-30 00:08:46-0300 demanda=6, workers_atuais=5, alvo=3, acao=cooldown 5/60s
+2026-11-30 00:08:51-0300 demanda=6, workers_atuais=5, alvo=3, acao=cooldown 10/60s
+2026-11-30 00:08:56-0300 demanda=6, workers_atuais=5, alvo=3, acao=cooldown 15/60s
+2026-11-30 00:09:01-0300 demanda=3, workers_atuais=5, alvo=2, acao=cooldown 20/60s
+2026-11-30 00:09:06-0300 demanda=3, workers_atuais=5, alvo=2, acao=cooldown 25/60s
+2026-11-30 00:09:11-0300 demanda=3, workers_atuais=5, alvo=2, acao=cooldown 30/60s
+2026-11-30 00:09:16-0300 demanda=3, workers_atuais=5, alvo=2, acao=cooldown 35/60s
+2026-11-30 00:09:21-0300 demanda=3, workers_atuais=5, alvo=2, acao=cooldown 40/60s
+2026-11-30 00:09:26-0300 demanda=3, workers_atuais=5, alvo=2, acao=cooldown 45/60s
+2026-11-30 00:09:31-0300 demanda=3, workers_atuais=5, alvo=2, acao=cooldown 50/60s
+2026-11-30 00:09:36-0300 demanda=3, workers_atuais=5, alvo=2, acao=cooldown 56/60s
+2026-11-30 00:09:46-0300 demanda=3, workers_atuais=5, alvo=2, acao=ESCALAR_ABAIXO 5->3 (removendo ociosos ['452e7f002ee6', '15df05b5c11a'])
+2026-11-30 00:09:50-0300 worker 15df05b5c11a encerrado (warm shutdown em 3s) e removido
+2026-11-30 00:09:50-0300 worker 452e7f002ee6 encerrado (warm shutdown em 3s) e removido
+2026-11-30 00:09:51-0300 demanda=3, workers_atuais=3, alvo=2, acao=cooldown 5/60s
+2026-11-30 00:09:56-0300 demanda=3, workers_atuais=3, alvo=2, acao=cooldown 10/60s
+2026-11-30 00:10:02-0300 demanda=3, workers_atuais=3, alvo=2, acao=cooldown 15/60s
+2026-11-30 00:10:07-0300 demanda=3, workers_atuais=3, alvo=2, acao=cooldown 20/60s
+2026-11-30 00:10:12-0300 demanda=3, workers_atuais=3, alvo=2, acao=cooldown 25/60s
+2026-11-30 00:10:17-0300 demanda=3, workers_atuais=3, alvo=2, acao=cooldown 30/60s
+2026-11-30 00:10:22-0300 demanda=3, workers_atuais=3, alvo=2, acao=cooldown 35/60s
+2026-11-30 00:10:27-0300 demanda=3, workers_atuais=3, alvo=2, acao=cooldown 40/60s
+2026-11-30 00:10:32-0300 demanda=3, workers_atuais=3, alvo=2, acao=cooldown 45/60s
+2026-11-30 00:10:37-0300 demanda=3, workers_atuais=3, alvo=2, acao=cooldown 50/60s
+2026-11-30 00:10:42-0300 demanda=3, workers_atuais=3, alvo=2, acao=cooldown 55/60s
+2026-11-30 00:10:49-0300 demanda=3, workers_atuais=3, alvo=2, acao=aguardando_workers_ociosos
+2026-11-30 00:10:56-0300 demanda=3, workers_atuais=3, alvo=2, acao=aguardando_workers_ociosos
+2026-11-30 00:11:05-0300 demanda=3, workers_atuais=3, alvo=2, acao=ESCALAR_ABAIXO 3->2 (removendo ociosos ['0ba8d57ced11'])
+2026-11-30 00:11:07-0300 worker 0ba8d57ced11 encerrado (warm shutdown em 3s) e removido
+2026-11-30 00:11:10-0300 demanda=2, workers_atuais=2, alvo=1, acao=cooldown 5/60s
+2026-11-30 00:11:15-0300 demanda=1, workers_atuais=2, alvo=1, acao=cooldown 10/60s
+2026-11-30 00:11:20-0300 demanda=0, workers_atuais=2, alvo=1, acao=cooldown 15/60s
+2026-11-30 00:11:25-0300 demanda=0, workers_atuais=2, alvo=1, acao=cooldown 20/60s
+2026-11-30 00:11:30-0300 demanda=0, workers_atuais=2, alvo=1, acao=cooldown 25/60s
+2026-11-30 00:11:35-0300 demanda=0, workers_atuais=2, alvo=1, acao=cooldown 30/60s
+2026-11-30 00:11:40-0300 demanda=0, workers_atuais=2, alvo=1, acao=cooldown 35/60s
+2026-11-30 00:11:45-0300 demanda=0, workers_atuais=2, alvo=1, acao=cooldown 40/60s
+2026-11-30 00:11:50-0300 demanda=0, workers_atuais=2, alvo=1, acao=cooldown 45/60s
+2026-11-30 00:11:55-0300 demanda=0, workers_atuais=2, alvo=1, acao=cooldown 50/60s
+2026-11-30 00:12:00-0300 demanda=0, workers_atuais=2, alvo=1, acao=cooldown 55/60s
+2026-11-30 00:12:08-0300 demanda=0, workers_atuais=2, alvo=1, acao=ESCALAR_ABAIXO 2->1 (removendo ociosos ['b37dd0840482'])
+2026-11-30 00:12:11-0300 worker b37dd0840482 encerrado (warm shutdown em 3s) e removido
+
+----- [00:12:51] limites 1-5 (max workers_atuais/alvo no log) -----
+1 5 (min max)
+1 5 (min max alvo)
+
+----- [00:12:51] tamanho real dos XComs (bytes) no banco de metadados -----
+     task_id      |     key      | bytes |                   value                   
+------------------+--------------+-------+-------------------------------------------
+ resumo_carga     | return_value |    41 | {"total": 37, "run_id": "longa_000739_1"}
+ resumo_carga     | total        |     2 | 37
+ resumo_carga     | run_id       |    16 | "longa_000739_1"
+ extract_carts    | return_value |    37 | {"entidade": "carts", "registros": 7}
+ extract_carts    | registros    |     1 | 7
+ extract_carts    | entidade     |     7 | "carts"
+ extract_products | return_value |    41 | {"entidade": "products", "registros": 20}
+ extract_products | registros    |     2 | 20
+(8 rows)
+
+ maior_xcom_bytes 
+------------------
+               63
+(1 row)
+
+
+----- [00:12:51] estado de TODAS as task instances da DAG -----
+  state  | count 
+---------+-------
+ success |   128
+(1 row)
+
+
+----- [00:12:51] estado de TODAS as dag runs -----
+  state  | count 
+---------+-------
+ success |    32
+(1 row)
+
+
+----- [00:12:51] paralelismo das 3 extracoes (uma run do pico) -----
+    run_id     |     task_id      |  state  |   hostname   |  inicio  |   fim    
+---------------+------------------+---------+--------------+----------+----------
+ pico_232349_1 | extract_users    | success | 0ba8d57ced11 | 23:23:51 | 23:24:11
+ pico_232349_1 | extract_carts    | success | d236934521d4 | 23:24:02 | 23:24:23
+ pico_232349_1 | extract_products | success | 793f63e0e097 | 23:24:02 | 23:24:26
+ pico_232349_1 | resumo_carga     | success | 793f63e0e097 | 23:24:26 | 23:24:26
+(4 rows)
+
+
+----- [00:12:51] dados no Postgres de dados -----
+       tabela        | count 
+---------------------+-------
+ bronze.users_raw    |   320
+ bronze.products_raw |   640
+ bronze.carts_raw    |   224
+ silver.resumo_carga |    32
+(4 rows)
+
+     run_id     |           carga_ts            | users | products | carts 
+----------------+-------------------------------+-------+----------+-------
+ longa_000739_1 | 2026-11-30 03:11:15.585478+00 |    10 |       20 |     7
+ misto_000739_5 | 2026-11-30 03:08:58.265073+00 |    10 |       20 |     7
+ misto_000739_6 | 2026-11-30 03:08:58.141256+00 |    10 |       20 |     7
+ misto_000739_2 | 2026-11-30 03:08:38.227926+00 |    10 |       20 |     7
+ misto_000739_3 | 2026-11-30 03:08:38.103943+00 |    10 |       20 |     7
+ misto_000739_1 | 2026-11-30 03:08:37.644467+00 |    10 |       20 |     7
+ misto_000739_4 | 2026-11-30 03:08:37.425417+00 |    10 |       20 |     7
+ pico_234237_6  | 2026-11-30 02:43:33.276574+00 |    10 |       20 |     7
+ pico_234237_1  | 2026-11-30 02:43:31.649131+00 |    10 |       20 |     7
+ pico_234237_2  | 2026-11-30 02:43:31.494958+00 |    10 |       20 |     7
+(10 rows)
+

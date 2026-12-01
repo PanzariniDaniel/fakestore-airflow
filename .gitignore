@@ -1,0 +1,30 @@
+# Segredos e configuracao local
+.env
+.env.*
+!.env.example
+config/airflow.cfg
+config/*.cfg
+
+# Logs de execucao do Airflow (montados em ./logs). As evidencias da atividade ficam em evidencias/
+logs/*
+!logs/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Artefatos de entrega gerados (o PDF e versionado; o zip e regenerado por script)
+entrega/*.zip
+_pdf.html
+*.bak
+
+# SO / editores
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# NAO ignorar: docker-compose.yaml, Dockerfiles, dags/, scripts/, autoscaler/, evidencias/, prints/

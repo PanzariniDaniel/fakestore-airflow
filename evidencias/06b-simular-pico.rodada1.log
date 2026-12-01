@@ -1,0 +1,34 @@
+===== 2026-11-29 23:23:49-0300 | 06b-simular-pico | ./scripts/06-simular-pico.sh =====
+
+----- [23:23:49] baseline: workers antes do pico -----
+fakestore-airflow-airflow-worker-2 Up 13 minutes (healthy)
+
+----- [23:23:49] disparando 6 runs simultaneas (sleep=20s) -----
+disparada: pico_232349_1
+disparada: pico_232349_3
+disparada: pico_232349_2
+disparada: pico_232349_4
+disparada: pico_232349_6
+disparada: pico_232349_5
+log do autoscaler durante o pico:
+todas as runs finalizadas
+
+----- [23:24:52] runs finalizadas em 63s; aguardando reducao (cooldown + warm shutdown) -----
+[23:24:52] workers=5
+[23:25:02] workers=5
+[23:25:12] workers=5
+[23:25:22] workers=5
+[23:25:32] workers=5
+[23:25:42] workers=1
+
+----- [23:25:42] resultado: estado das tasks das runs do pico -----
+  state  | count 
+---------+-------
+ success |    24
+(1 row)
+
+  state  | count 
+---------+-------
+ success |     6
+(1 row)
+

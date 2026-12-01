@@ -1,0 +1,117 @@
+===== 2026-11-29 23:14:32-0300 | 05-reduzir-para-2 | ./scripts/04-reduzir-para-2.sh =====
+
+----- [23:14:32] ANTES: id/uptime dos servicos centrais -----
+fakestore-airflow-airflow-apiserver-1 33cf99fd9c35 2026-11-29 22:43:56 -0300 -03 Up 30 minutes (healthy)
+fakestore-airflow-airflow-dag-processor-1 c1eecb2f270e 2026-11-29 22:43:56 -0300 -03 Up 30 minutes (healthy)
+fakestore-airflow-airflow-scheduler-1 82861c6ebed1 2026-11-29 22:43:56 -0300 -03 Up 30 minutes (healthy)
+fakestore-airflow-airflow-triggerer-1 06173b529af4 2026-11-29 22:43:56 -0300 -03 Up 30 minutes (healthy)
+fakestore-airflow-flower-1 7ffff4de03a3 2026-11-29 22:44:42 -0300 -03 Up 3 minutes (healthy)
+fakestore-airflow-postgres-1 1cb474758e83 2026-11-29 22:43:40 -0300 -03 Up 30 minutes (healthy)
+fakestore-airflow-postgres-dados-1 0593799df3a0 2026-11-29 22:43:40 -0300 -03 Up 30 minutes (healthy)
+fakestore-airflow-redis-1 5302fc301dc5 2026-11-29 22:43:40 -0300 -03 Up 30 minutes (healthy)
+
+----- [23:14:32] disparando 2 runs (sleep 40s) para ter tasks em execucao durante a reducao -----
+disparada: reducao_231432_1
+disparada: reducao_231432_2
+
+----- [23:14:47] reduzindo: --scale airflow-worker=2 (sem recriar os demais) -----
+ Container fakestore-airflow-airflow-apiserver-1 Running 
+ Container fakestore-airflow-postgres-1 Running 
+ Container fakestore-airflow-postgres-dados-1 Running 
+ Container fakestore-airflow-airflow-worker-1 Running 
+ Container fakestore-airflow-airflow-worker-2 Running 
+ Container fakestore-airflow-redis-1 Running 
+ Container fakestore-airflow-airflow-worker-5 Stopping 
+ Container fakestore-airflow-airflow-worker-3 Stopping 
+ Container fakestore-airflow-airflow-worker-4 Stopping 
+ Container fakestore-airflow-airflow-worker-4 Stopped 
+ Container fakestore-airflow-airflow-worker-4 Removing 
+ Container fakestore-airflow-airflow-worker-4 Removed 
+ Container fakestore-airflow-airflow-worker-3 Stopped 
+ Container fakestore-airflow-airflow-worker-3 Removing 
+ Container fakestore-airflow-airflow-worker-3 Removed 
+ Container fakestore-airflow-airflow-worker-5 Stopped 
+ Container fakestore-airflow-airflow-worker-5 Removing 
+ Container fakestore-airflow-airflow-worker-5 Removed 
+ Container fakestore-airflow-postgres-1 Waiting 
+ Container fakestore-airflow-postgres-dados-1 Waiting 
+ Container fakestore-airflow-redis-1 Waiting 
+ Container fakestore-airflow-redis-1 Healthy 
+ Container fakestore-airflow-postgres-1 Healthy 
+ Container fakestore-airflow-postgres-dados-1 Healthy 
+ Container fakestore-airflow-airflow-init-1 Starting 
+ Container fakestore-airflow-airflow-init-1 Started 
+ Container fakestore-airflow-postgres-dados-1 Waiting 
+ Container fakestore-airflow-airflow-init-1 Waiting 
+ Container fakestore-airflow-redis-1 Waiting 
+ Container fakestore-airflow-postgres-1 Waiting 
+ Container fakestore-airflow-redis-1 Healthy 
+ Container fakestore-airflow-postgres-dados-1 Healthy 
+ Container fakestore-airflow-postgres-1 Healthy 
+ Container fakestore-airflow-airflow-init-1 Exited 
+ Container fakestore-airflow-redis-1 Waiting 
+ Container fakestore-airflow-postgres-1 Waiting 
+ Container fakestore-airflow-postgres-dados-1 Waiting 
+ Container fakestore-airflow-airflow-apiserver-1 Waiting 
+ Container fakestore-airflow-airflow-init-1 Waiting 
+ Container fakestore-airflow-airflow-init-1 Exited 
+ Container fakestore-airflow-airflow-apiserver-1 Healthy 
+ Container fakestore-airflow-postgres-dados-1 Healthy 
+ Container fakestore-airflow-postgres-1 Healthy 
+ Container fakestore-airflow-redis-1 Healthy 
+NAME                                 IMAGE                  COMMAND                  SERVICE          CREATED         STATUS                   PORTS
+fakestore-airflow-airflow-worker-1   apache/airflow:3.4.0   "/usr/bin/dumb-init …"   airflow-worker   5 minutes ago   Up 5 minutes (healthy)   8080/tcp
+fakestore-airflow-airflow-worker-2   apache/airflow:3.4.0   "/usr/bin/dumb-init …"   airflow-worker   5 minutes ago   Up 5 minutes (healthy)   8080/tcp
+
+----- [23:15:30] aguardando as runs terminarem (workers removidos fazem warm shutdown) -----
+todas as runs finalizadas
+
+----- [23:15:30] DEPOIS: mesmos IDs/uptime dos servicos centrais -----
+fakestore-airflow-airflow-apiserver-1 33cf99fd9c35 2026-11-29 22:43:56 -0300 -03 Up 31 minutes (healthy)
+fakestore-airflow-airflow-dag-processor-1 c1eecb2f270e 2026-11-29 22:43:56 -0300 -03 Up 31 minutes (healthy)
+fakestore-airflow-airflow-scheduler-1 82861c6ebed1 2026-11-29 22:43:56 -0300 -03 Up 31 minutes (healthy)
+fakestore-airflow-airflow-triggerer-1 06173b529af4 2026-11-29 22:43:56 -0300 -03 Up 31 minutes (healthy)
+fakestore-airflow-flower-1 7ffff4de03a3 2026-11-29 22:44:42 -0300 -03 Up 4 minutes (healthy)
+fakestore-airflow-postgres-1 1cb474758e83 2026-11-29 22:43:40 -0300 -03 Up 31 minutes (healthy)
+fakestore-airflow-postgres-dados-1 0593799df3a0 2026-11-29 22:43:40 -0300 -03 Up 31 minutes (healthy)
+fakestore-airflow-redis-1 5302fc301dc5 2026-11-29 22:43:40 -0300 -03 Up 31 minutes (healthy)
+--- diff (vazio = nada recriado):
+IDs identicos: scheduler/api/flower/etc. NAO foram derrubados
+
+----- [23:15:30] workers no Flower -----
+5 workers: ['celery@0ba8d57ced11', 'celery@b2265771ef84', 'celery@ea51ed798cc5', 'celery@eebabac97a7a', 'celery@f799bfd4d31a']
+
+----- [23:15:31] estado das tasks das runs 'reducao' (nenhuma deve estar failed) -----
+      run_id      |     task_id      |  state  |   hostname   |  inicio  |   fim    
+------------------+------------------+---------+--------------+----------+----------
+ reducao_231432_1 | extract_users    | success | ea51ed798cc5 | 23:14:33 | 23:15:16
+ reducao_231432_1 | extract_products | success | b2265771ef84 | 23:14:33 | 23:15:16
+ reducao_231432_1 | extract_carts    | success | eebabac97a7a | 23:14:33 | 23:15:17
+ reducao_231432_1 | resumo_carga     | success | b2265771ef84 | 23:15:17 | 23:15:17
+ reducao_231432_2 | extract_carts    | success | ea51ed798cc5 | 23:14:33 | 23:15:15
+ reducao_231432_2 | extract_users    | success | 0ba8d57ced11 | 23:14:33 | 23:15:15
+ reducao_231432_2 | extract_products | success | f799bfd4d31a | 23:14:33 | 23:15:17
+ reducao_231432_2 | resumo_carga     | success | b2265771ef84 | 23:15:17 | 23:15:18
+(8 rows)
+
+  state  | count 
+---------+-------
+ success |     8
+(1 row)
+
+===== 2026-11-29 23:15:38-0300 | 05-reduzir-para-2 | bash =====
+
+----- [23:15:38] (complemento) reinicio do Flower: o painel ainda listava os 3 workers removidos como offline -----
+ Container fakestore-airflow-flower-1 Restarting 
+ Container fakestore-airflow-flower-1 Started 
+flower healthy
+2 workers: ['celery@0ba8d57ced11', 'celery@b2265771ef84']
+fakestore-airflow-airflow-worker-1 b2265771ef84 Up 5 minutes (healthy)
+fakestore-airflow-airflow-worker-2 0ba8d57ced11 Up 5 minutes (healthy)
+
+----- [23:15:56] tasks de todas as runs: contagem por estado -----
+  state  | count 
+---------+-------
+ success |    16
+(1 row)
+

@@ -1,0 +1,451 @@
+== 23:30:54 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 20 minutes (healthy)
+== 23:30:59 | workers=5
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 20 minutes (healthy)
+fakestore-airflow-airflow-worker-3   Up 3 seconds (health: starting)
+fakestore-airflow-airflow-worker-4   Up 3 seconds (health: starting)
+fakestore-airflow-airflow-worker-5   Up 3 seconds (health: starting)
+fakestore-airflow-airflow-worker-6   Up 3 seconds (health: starting)
+== 23:31:04 | workers=5
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 20 minutes (healthy)
+fakestore-airflow-airflow-worker-3   Up 8 seconds (health: starting)
+fakestore-airflow-airflow-worker-4   Up 8 seconds (health: starting)
+fakestore-airflow-airflow-worker-5   Up 8 seconds (health: starting)
+fakestore-airflow-airflow-worker-6   Up 8 seconds (health: starting)
+== 23:31:09 | workers=5
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 20 minutes (healthy)
+fakestore-airflow-airflow-worker-3   Up 14 seconds (healthy)
+fakestore-airflow-airflow-worker-4   Up 13 seconds (health: starting)
+fakestore-airflow-airflow-worker-5   Up 14 seconds (healthy)
+fakestore-airflow-airflow-worker-6   Up 13 seconds (health: starting)
+== 23:31:15 | workers=5
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 20 minutes (healthy)
+fakestore-airflow-airflow-worker-3   Up 19 seconds (healthy)
+fakestore-airflow-airflow-worker-4   Up 19 seconds (healthy)
+fakestore-airflow-airflow-worker-5   Up 19 seconds (healthy)
+fakestore-airflow-airflow-worker-6   Up 19 seconds (healthy)
+== 23:31:20 | workers=5
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 21 minutes (healthy)
+fakestore-airflow-airflow-worker-3   Up 24 seconds (healthy)
+fakestore-airflow-airflow-worker-4   Up 24 seconds (healthy)
+fakestore-airflow-airflow-worker-5   Up 24 seconds (healthy)
+fakestore-airflow-airflow-worker-6   Up 24 seconds (healthy)
+== 23:31:25 | workers=5
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 21 minutes (healthy)
+fakestore-airflow-airflow-worker-3   Up 29 seconds (healthy)
+fakestore-airflow-airflow-worker-4   Up 29 seconds (healthy)
+fakestore-airflow-airflow-worker-5   Up 29 seconds (healthy)
+fakestore-airflow-airflow-worker-6   Up 29 seconds (healthy)
+== 23:31:30 | workers=5
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 21 minutes (healthy)
+fakestore-airflow-airflow-worker-3   Up 34 seconds (healthy)
+fakestore-airflow-airflow-worker-4   Up 34 seconds (healthy)
+fakestore-airflow-airflow-worker-5   Up 34 seconds (healthy)
+fakestore-airflow-airflow-worker-6   Up 34 seconds (healthy)
+== 23:31:35 | workers=5
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 21 minutes (healthy)
+fakestore-airflow-airflow-worker-3   Up 39 seconds (healthy)
+fakestore-airflow-airflow-worker-4   Up 39 seconds (healthy)
+fakestore-airflow-airflow-worker-5   Up 39 seconds (healthy)
+fakestore-airflow-airflow-worker-6   Up 39 seconds (healthy)
+== 23:31:40 | workers=5
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 21 minutes (healthy)
+fakestore-airflow-airflow-worker-3   Up 44 seconds (healthy)
+fakestore-airflow-airflow-worker-4   Up 44 seconds (healthy)
+fakestore-airflow-airflow-worker-5   Up 44 seconds (healthy)
+fakestore-airflow-airflow-worker-6   Up 44 seconds (healthy)
+== 23:31:45 | workers=5
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 21 minutes (healthy)
+fakestore-airflow-airflow-worker-3   Up 50 seconds (healthy)
+fakestore-airflow-airflow-worker-4   Up 49 seconds (healthy)
+fakestore-airflow-airflow-worker-5   Up 50 seconds (healthy)
+fakestore-airflow-airflow-worker-6   Up 49 seconds (healthy)
+== 23:31:51 | workers=5
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 21 minutes (healthy)
+fakestore-airflow-airflow-worker-3   Up 55 seconds (healthy)
+fakestore-airflow-airflow-worker-4   Up 55 seconds (healthy)
+fakestore-airflow-airflow-worker-5   Up 55 seconds (healthy)
+fakestore-airflow-airflow-worker-6   Up 55 seconds (healthy)
+== 23:31:56 | workers=5
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 21 minutes (healthy)
+fakestore-airflow-airflow-worker-3   Up About a minute (healthy)
+fakestore-airflow-airflow-worker-4   Up About a minute (healthy)
+fakestore-airflow-airflow-worker-5   Up About a minute (healthy)
+fakestore-airflow-airflow-worker-6   Up About a minute (healthy)
+== 23:32:01 | workers=5
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 21 minutes (healthy)
+fakestore-airflow-airflow-worker-3   Up About a minute (healthy)
+fakestore-airflow-airflow-worker-4   Up About a minute (healthy)
+fakestore-airflow-airflow-worker-5   Up About a minute (healthy)
+fakestore-airflow-airflow-worker-6   Up About a minute (healthy)
+== 23:32:06 | workers=5
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 21 minutes (healthy)
+fakestore-airflow-airflow-worker-3   Up About a minute (healthy)
+fakestore-airflow-airflow-worker-4   Up About a minute (healthy)
+fakestore-airflow-airflow-worker-5   Up About a minute (healthy)
+fakestore-airflow-airflow-worker-6   Up About a minute (healthy)
+== 23:32:11 | workers=5
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 21 minutes (healthy)
+fakestore-airflow-airflow-worker-3   Up About a minute (healthy)
+fakestore-airflow-airflow-worker-4   Up About a minute (healthy)
+fakestore-airflow-airflow-worker-5   Up About a minute (healthy)
+fakestore-airflow-airflow-worker-6   Up About a minute (healthy)
+== 23:32:16 | workers=5
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 21 minutes (healthy)
+fakestore-airflow-airflow-worker-3   Up About a minute (healthy)
+fakestore-airflow-airflow-worker-4   Up About a minute (healthy)
+fakestore-airflow-airflow-worker-5   Up About a minute (healthy)
+fakestore-airflow-airflow-worker-6   Up About a minute (healthy)
+== 23:32:22 | workers=5
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 22 minutes (healthy)
+fakestore-airflow-airflow-worker-3   Up About a minute (healthy)
+fakestore-airflow-airflow-worker-4   Up About a minute (healthy)
+fakestore-airflow-airflow-worker-5   Up About a minute (healthy)
+fakestore-airflow-airflow-worker-6   Up About a minute (healthy)
+== 23:32:27 | workers=5
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 22 minutes (healthy)
+fakestore-airflow-airflow-worker-3   Up About a minute (healthy)
+fakestore-airflow-airflow-worker-4   Up About a minute (healthy)
+fakestore-airflow-airflow-worker-5   Up About a minute (healthy)
+fakestore-airflow-airflow-worker-6   Up About a minute (healthy)
+== 23:32:32 | workers=5
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 22 minutes (healthy)
+fakestore-airflow-airflow-worker-3   Up About a minute (healthy)
+fakestore-airflow-airflow-worker-4   Up About a minute (healthy)
+fakestore-airflow-airflow-worker-5   Up About a minute (healthy)
+fakestore-airflow-airflow-worker-6   Up About a minute (healthy)
+== 23:32:37 | workers=5
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 22 minutes (healthy)
+fakestore-airflow-airflow-worker-3   Up About a minute (healthy)
+fakestore-airflow-airflow-worker-4   Up About a minute (healthy)
+fakestore-airflow-airflow-worker-5   Up About a minute (healthy)
+fakestore-airflow-airflow-worker-6   Up About a minute (healthy)
+== 23:32:42 | workers=5
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 22 minutes (healthy)
+fakestore-airflow-airflow-worker-3   Up About a minute (healthy)
+fakestore-airflow-airflow-worker-4   Up About a minute (healthy)
+fakestore-airflow-airflow-worker-5   Up About a minute (healthy)
+fakestore-airflow-airflow-worker-6   Up About a minute (healthy)
+== 23:32:47 | workers=5
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 22 minutes (healthy)
+fakestore-airflow-airflow-worker-3   Up About a minute (healthy)
+fakestore-airflow-airflow-worker-4   Up About a minute (healthy)
+fakestore-airflow-airflow-worker-5   Up About a minute (healthy)
+fakestore-airflow-airflow-worker-6   Up About a minute (healthy)
+== 23:32:52 | workers=5
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 22 minutes (healthy)
+fakestore-airflow-airflow-worker-3   Up About a minute (healthy)
+fakestore-airflow-airflow-worker-4   Up About a minute (healthy)
+fakestore-airflow-airflow-worker-5   Up About a minute (healthy)
+fakestore-airflow-airflow-worker-6   Up About a minute (healthy)
+== 23:32:58 | workers=5
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 22 minutes (healthy)
+fakestore-airflow-airflow-worker-3   Up 2 minutes (healthy)
+fakestore-airflow-airflow-worker-4   Up 2 minutes (healthy)
+fakestore-airflow-airflow-worker-5   Up 2 minutes (healthy)
+fakestore-airflow-airflow-worker-6   Up 2 minutes (healthy)
+== 23:33:03 | workers=5
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 22 minutes (healthy)
+fakestore-airflow-airflow-worker-3   Up 2 minutes (healthy)
+fakestore-airflow-airflow-worker-4   Up 2 minutes (healthy)
+fakestore-airflow-airflow-worker-5   Up 2 minutes (healthy)
+fakestore-airflow-airflow-worker-6   Up 2 minutes (healthy)
+== 23:33:08 | workers=5
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 22 minutes (healthy)
+fakestore-airflow-airflow-worker-3   Up 2 minutes (healthy)
+fakestore-airflow-airflow-worker-4   Up 2 minutes (healthy)
+fakestore-airflow-airflow-worker-5   Up 2 minutes (healthy)
+fakestore-airflow-airflow-worker-6   Up 2 minutes (healthy)
+== 23:33:13 | workers=5
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 22 minutes (healthy)
+fakestore-airflow-airflow-worker-3   Up 2 minutes (healthy)
+fakestore-airflow-airflow-worker-4   Up 2 minutes (healthy)
+fakestore-airflow-airflow-worker-5   Up 2 minutes (healthy)
+fakestore-airflow-airflow-worker-6   Up 2 minutes (healthy)
+== 23:33:18 | workers=5
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 23 minutes (healthy)
+fakestore-airflow-airflow-worker-3   Up 2 minutes (healthy)
+fakestore-airflow-airflow-worker-4   Up 2 minutes (healthy)
+fakestore-airflow-airflow-worker-5   Up 2 minutes (healthy)
+fakestore-airflow-airflow-worker-6   Up 2 minutes (healthy)
+== 23:33:23 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 23 minutes (healthy)
+== 23:33:28 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 23 minutes (healthy)
+== 23:33:33 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 23 minutes (healthy)
+== 23:33:39 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 23 minutes (healthy)
+== 23:33:44 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 23 minutes (healthy)
+== 23:33:49 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 23 minutes (healthy)
+== 23:33:54 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 23 minutes (healthy)
+== 23:33:59 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 23 minutes (healthy)
+== 23:34:04 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 23 minutes (healthy)
+== 23:34:09 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 23 minutes (healthy)
+== 23:34:14 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 23 minutes (healthy)
+== 23:34:20 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 24 minutes (healthy)
+== 23:34:25 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 24 minutes (healthy)
+== 23:34:30 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 24 minutes (healthy)
+== 23:34:35 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 24 minutes (healthy)
+== 23:34:40 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 24 minutes (healthy)
+== 23:34:45 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 24 minutes (healthy)
+== 23:34:50 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 24 minutes (healthy)
+== 23:34:55 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 24 minutes (healthy)
+== 23:35:01 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 24 minutes (healthy)
+== 23:35:06 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 24 minutes (healthy)
+== 23:35:11 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 24 minutes (healthy)
+== 23:35:16 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 24 minutes (healthy)
+== 23:35:21 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 25 minutes (healthy)
+== 23:35:26 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 25 minutes (healthy)
+== 23:35:31 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 25 minutes (healthy)
+== 23:35:36 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 25 minutes (healthy)
+== 23:35:42 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 25 minutes (healthy)
+== 23:35:47 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 25 minutes (healthy)
+== 23:35:52 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 25 minutes (healthy)
+== 23:35:57 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 25 minutes (healthy)
+== 23:36:02 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 25 minutes (healthy)
+== 23:36:07 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 25 minutes (healthy)
+== 23:36:12 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 25 minutes (healthy)
+== 23:36:18 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 26 minutes (healthy)
+== 23:36:23 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 26 minutes (healthy)
+== 23:36:28 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 26 minutes (healthy)
+== 23:36:33 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 26 minutes (healthy)
+== 23:36:38 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 26 minutes (healthy)
+== 23:36:43 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 26 minutes (healthy)
+== 23:36:48 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 26 minutes (healthy)
+== 23:36:53 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 26 minutes (healthy)
+== 23:36:59 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 26 minutes (healthy)
+== 23:37:04 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 26 minutes (healthy)
+== 23:37:09 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 26 minutes (healthy)
+== 23:37:14 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 26 minutes (healthy)
+== 23:37:19 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 27 minutes (healthy)
+== 23:37:24 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 27 minutes (healthy)
+== 23:37:29 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 27 minutes (healthy)
+== 23:37:34 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 27 minutes (healthy)
+== 23:37:40 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 27 minutes (healthy)
+== 23:37:45 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 27 minutes (healthy)
+== 23:37:50 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 27 minutes (healthy)
+== 23:37:55 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 27 minutes (healthy)
+== 23:38:00 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 27 minutes (healthy)
+== 23:38:05 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 27 minutes (healthy)
+== 23:38:10 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 27 minutes (healthy)
+== 23:38:15 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 27 minutes (healthy)
+== 23:38:21 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 28 minutes (healthy)
+== 23:38:26 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 28 minutes (healthy)
+== 23:38:31 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 28 minutes (healthy)
+== 23:38:36 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 28 minutes (healthy)
+== 23:38:41 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 28 minutes (healthy)
+== 23:38:46 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 28 minutes (healthy)
+== 23:38:51 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 28 minutes (healthy)
+== 23:38:57 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 28 minutes (healthy)
+== 23:39:02 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 28 minutes (healthy)
+== 23:39:07 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 28 minutes (healthy)
+== 23:39:12 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 28 minutes (healthy)
+== 23:39:17 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 28 minutes (healthy)
+== 23:39:22 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 29 minutes (healthy)
+== 23:39:27 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 29 minutes (healthy)
+== 23:39:32 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 29 minutes (healthy)
+== 23:39:38 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 29 minutes (healthy)
+== 23:39:43 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 29 minutes (healthy)
+== 23:39:48 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 29 minutes (healthy)
+== 23:39:53 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 29 minutes (healthy)
+== 23:39:58 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 29 minutes (healthy)
+== 23:40:03 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 29 minutes (healthy)
+== 23:40:08 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 29 minutes (healthy)
+== 23:40:13 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 29 minutes (healthy)
+== 23:40:19 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 30 minutes (healthy)
+== 23:40:24 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 30 minutes (healthy)
+== 23:40:29 | workers=1
+NAME                                 STATUS
+fakestore-airflow-airflow-worker-2   Up 30 minutes (healthy)

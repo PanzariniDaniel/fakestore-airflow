@@ -1,0 +1,53 @@
+===== 2026-11-29 23:42:37-0300 | 06b-simular-pico | ./scripts/06-simular-pico.sh =====
+
+----- [23:42:37] baseline: workers antes do pico -----
+fakestore-airflow-airflow-worker-2 Up 32 minutes (healthy)
+
+----- [23:42:37] disparando 6 runs simultaneas (sleep=20s) -----
+disparada: pico_234237_2
+disparada: pico_234237_5
+disparada: pico_234237_4
+disparada: pico_234237_1
+disparada: pico_234237_6
+disparada: pico_234237_3
+log do autoscaler durante o pico:
+2026-11-29 23:42:39-0300 demanda=18, workers_atuais=1, alvo=5, acao=ESCALAR_ACIMA 1->5
+2026-11-29 23:43:15-0300 demanda=8, workers_atuais=5, alvo=4, acao=cooldown 0/60s
+2026-11-29 23:43:20-0300 demanda=8, workers_atuais=5, alvo=4, acao=cooldown 5/60s
+2026-11-29 23:43:25-0300 demanda=6, workers_atuais=5, alvo=3, acao=cooldown 10/60s
+2026-11-29 23:43:30-0300 demanda=5, workers_atuais=5, alvo=3, acao=cooldown 15/60s
+todas as runs finalizadas
+
+----- [23:43:35] runs finalizadas em 58s; aguardando reducao (cooldown + warm shutdown) -----
+[23:43:35] workers=5
+2026-11-29 23:43:35-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 20/60s
+2026-11-29 23:43:40-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 25/60s
+[23:43:45] workers=5
+2026-11-29 23:43:45-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 30/60s
+2026-11-29 23:43:50-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 35/60s
+[23:43:55] workers=5
+2026-11-29 23:43:55-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 40/60s
+2026-11-29 23:44:00-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 45/60s
+[23:44:05] workers=5
+2026-11-29 23:44:05-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 50/60s
+2026-11-29 23:44:10-0300 demanda=0, workers_atuais=5, alvo=1, acao=cooldown 56/60s
+[23:44:15] workers=5
+2026-11-29 23:44:23-0300 demanda=0, workers_atuais=5, alvo=1, acao=ESCALAR_ABAIXO 5->1 (removendo ociosos ['63608417e3b1', 'c0bd9c321ade', '5aa56fffe1cf', '1705d3a24766'])
+[23:44:25] workers=5
+2026-11-29 23:44:27-0300 worker 5aa56fffe1cf encerrado (warm shutdown em 4s) e removido
+2026-11-29 23:44:27-0300 worker c0bd9c321ade encerrado (warm shutdown em 4s) e removido
+2026-11-29 23:44:27-0300 worker 1705d3a24766 encerrado (warm shutdown em 4s) e removido
+2026-11-29 23:44:27-0300 worker 63608417e3b1 encerrado (warm shutdown em 4s) e removido
+[23:44:35] workers=1
+
+----- [23:44:35] resultado: estado das tasks das runs do pico -----
+  state  | count 
+---------+-------
+ success |    80
+(1 row)
+
+  state  | count 
+---------+-------
+ success |    20
+(1 row)
+
