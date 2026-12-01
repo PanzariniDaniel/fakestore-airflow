@@ -8,21 +8,21 @@ para escala manual (5 → 2) e, por fim, para **autoscaling automático (mín. 1
 
 ```mermaid
 flowchart LR
-  subgraph Airflow
-    API[api-server :8080] --- SCH[scheduler]
-    DP[dag-processor] --- SCH
-    TRG[triggerer]
+  subgraph AF["Airflow 3.4.0"]
+    API["api-server :8080"]
+    SCH["scheduler"]
+    DP["dag-processor"]
+    TRG["triggerer"]
   end
-  SCH -- enfileira tasks --> R[(Redis broker)]
-  R --> W1[airflow-worker x N<br/>concurrency=2]
-  W1 -- grava bronze/silver --> PD[(postgres-dados<br/>:5433)]
-  W1 -- API de execucao --> API
-  SCH & API --> PM[(postgres metadados)]
-  FL[Flower :5555] -. monitora .-> R
-  AS[autoscaler<br/>container + docker.sock] -- lê queued+running --> PM
-  AS -- celery inspect: ocioso? --> W1
-  AS -- docker compose --scale / docker stop --> W1
-  W1 -- GET --> FS[(fakestoreapi.com)]
+  SCH -->|"enfileira tasks"| R[("Redis - broker")]
+  R --> W["airflow-worker (1 a 5 containers, concurrency 2)"]
+  W -->|"grava bronze e silver"| PD[("postgres-dados - dados de negocio")]
+  W -->|"GET"| FS["FakeStore API"]
+  SCH --- PM[("postgres - metadados")]
+  FL["Flower :5555"] -.->|"monitora"| W
+  AS["autoscaler (container com docker.sock)"] -->|"1 le queued+running"| PM
+  AS -->|"2 celery inspect: worker ocioso?"| W
+  AS -->|"3 docker compose scale / docker stop"| W
 ```
 
 ## Serviços (`docker-compose.yaml`, projeto `fakestore-airflow`)
